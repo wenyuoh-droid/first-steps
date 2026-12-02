@@ -17,42 +17,42 @@ let init = () =>
     currency = theory.createCurrency();
 
     {
-        clicker1 = theory.createUpgrade(0, currency, new FreeCost);
+        clicker1 = theory.createUpgrade(1, currency, new FreeCost);
         clicker1.description = Utils.getMath('\\rho \\leftarrow \\rho * 2');
         clicker1.info = 'Multiplies currency by 2';
         clicker1.bought = (amount) => currency.value *= 2;
     }
     
     {
-        clicker2 = theory.createUpgrade(0, currency, new FreeCost);
+        clicker2 = theory.createUpgrade(2, currency, new FreeCost);
         clicker2.description = Utils.getMath('\\rho \\leftarrow \\rho / 2');
         clicker2.info = 'Divides currency by 2';
         clicker2.bought = (amount) => currency.value /= 2;
     }
     
     {
-        clicker3 = theory.createUpgrade(0, currency, new FreeCost);
+        clicker3 = theory.createUpgrade(3, currency, new FreeCost);
         clicker3.description = Utils.getMath('\\rho \\leftarrow \\rho + 1');
         clicker3.info = 'Increases currency by 1';
         clicker3.bought = (amount) => currency.value += 1;
     }
 
     {
-        clicker4 = theory.createUpgrade(0, currency, new FreeCost);
+        clicker4 = theory.createUpgrade(4, currency, new FreeCost);
         clicker4.description = Utils.getMath('\\rho \\leftarrow \\rho - 1');
         clicker4.info = 'Decreases currency by 1';
         clicker4.bought = (amount) => currency.value -= 1;
     }
 
     {
-        clicker5 = theory.createUpgrade(0, currency, new FreeCost);
+        clicker5 = theory.createUpgrade(5, currency, new FreeCost);
         clicker5.description = Utils.getMath('\\rho \\leftarrow 0');
         clicker5.info = 'Sets currency to 0';
         clicker5.bought = (amount) => currency.value = 0;
     }
 
     {
-        c1 = theory.createUpgrade(1, currency, new ExponentialCost(10, 1));
+        c1 = theory.createUpgrade(6, currency, new ExponentialCost(10, 1));
         let getDesc = (level) => `c_1 = ${getc1(level).toString(0)}`;
         c1.getDescription = (amount) => Utils.getMath(getDesc(c1.level));
         c1.getInfo = (amount) => Utils.getMathTo(getDesc(c1.level),
