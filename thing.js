@@ -18,9 +18,9 @@ let init = () =>
 
     {
         clicker = theory.createUpgrade(0, currency, new FreeCost);
-        clicker.description = Utils.getMath('\\rho \\leftarrow \\rho + 1');
-        clicker.info = 'Increases currency by 1';
-        clicker.bought = (amount) => currency.value += 1;
+        clicker.description = Utils.getMath('\\rho \\leftarrow \\rho * 1.5');
+        clicker.info = 'Multiplies currency by 1.5';
+        clicker.bought = (amount) => currency.value *= 1.5;
     }
 
     {
