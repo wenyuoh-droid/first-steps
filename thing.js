@@ -15,7 +15,7 @@ let c1;
 
 let init = () =>
 {
-    currency = theory.createCurrency(Skill);
+    currency = theory.createCurrency();
 
     {
         clicker1 = theory.createUpgrade(1, currency, new FreeCost);
