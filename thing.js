@@ -17,10 +17,38 @@ let init = () =>
     currency = theory.createCurrency();
 
     {
-        clicker = theory.createUpgrade(0, currency, new FreeCost);
-        clicker.description = Utils.getMath('\\rho \\leftarrow \\rho * 1.5');
-        clicker.info = 'Multiplies currency by 1.5';
-        clicker.bought = (amount) => currency.value *= 1.5;
+        clicker1 = theory.createUpgrade(0, currency, new FreeCost);
+        clicker1.description = Utils.getMath('\\rho \\leftarrow \\rho * 2');
+        clicker1.info = 'Multiplies currency by 2';
+        clicker1.bought = (amount) => currency.value *= 2;
+    }
+    
+    {
+        clicker2 = theory.createUpgrade(0, currency, new FreeCost);
+        clicker2.description = Utils.getMath('\\rho \\leftarrow \\rho / 2');
+        clicker2.info = 'Divides currency by 2';
+        clicker2.bought = (amount) => currency.value /= 2;
+    }
+    
+    {
+        clicker3 = theory.createUpgrade(0, currency, new FreeCost);
+        clicker3.description = Utils.getMath('\\rho \\leftarrow \\rho + 1');
+        clicker3.info = 'Increases currency by 1';
+        clicker3.bought = (amount) => currency.value += 1;
+    }
+
+    {
+        clicker4 = theory.createUpgrade(0, currency, new FreeCost);
+        clicker4.description = Utils.getMath('\\rho \\leftarrow \\rho - 1');
+        clicker4.info = 'Decreases currency by 1';
+        clicker4.bought = (amount) => currency.value -= 1;
+    }
+
+    {
+        clicker5 = theory.createUpgrade(0, currency, new FreeCost);
+        clicker5.description = Utils.getMath('\\rho \\leftarrow 0');
+        clicker5.info = 'Sets currency to 0';
+        clicker5.bought = (amount) => currency.value = 0;
     }
 
     {
